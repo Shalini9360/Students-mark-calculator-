@@ -1,0 +1,37 @@
+#include <stdio.h>
+
+int main() {
+    int numberOfSubjects;
+    int i;
+    float marks, total = 0.0, average, percentage;
+
+    printf("Enter the number of subjects: ");
+    scanf("%d", &numberOfSubjects);
+
+    if (numberOfSubjects <= 0) {
+        printf("Invalid number of subjects.\n");
+        return 1;
+    }
+
+    printf("Enter the marks for each subject:\n");
+    for (i = 0; i < numberOfSubjects; i++) {
+        printf("Subject %d (out of 100): ", i + 1);
+        scanf("%f", &marks);
+        if (marks < 0 || marks > 100) {
+            printf("Invalid marks entered. Please enter a value between 0 and 100.\n");
+            i--;
+            continue;
+        }
+        total += marks;
+    }
+
+    average = total / numberOfSubjects;
+    percentage = (total / (numberOfSubjects * 100)) * 100;
+
+    printf("\n--- Results ---\n");
+    printf("Total Marks: %.2f\n", total);
+    printf("Average Marks: %.2f\n", average);
+    printf("Percentage: %.2f%%\n", percentage);
+
+    return 0;
+}
